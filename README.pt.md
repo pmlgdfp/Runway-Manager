@@ -4,7 +4,14 @@ A linha do tempo da pista.
 
 [English](README.md) · **Português** · [Descarregar](download) · [Manual em PDF](manual/Runway-Manager-Manual-PT.pdf)
 
-![Runway Manager](images/runway-manager.png)
+![Runway Manager](images/cover.png)
+
+## Instalar e usar, em resumo
+
+1. Descarrega [`Runway-Manager.exe`](download/Runway-Manager.exe?raw=true) e abre-o. Não precisa de instalação.
+2. Para ele seguir o aeroporto em que estás ligado, copia [`Runway-Manager.dll`](download/Runway-Manager.dll?raw=true) para a pasta **Plugins** da tua vACC e liga-o em **OTHER SET** > **Plug-ins...** > **Load**.
+
+## Introdução
 
 ### O que é
 

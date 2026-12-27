@@ -4,7 +4,14 @@ The timeline of the runway.
 
 **English** · [Português](README.pt.md) · [Download](download) · [Manual in PDF](manual/Runway-Manager-Manual-EN.pdf)
 
-![Runway Manager](images/runway-manager.png)
+![Runway Manager](images/cover.png)
+
+## Install and use, in short
+
+1. Download [`Runway-Manager.exe`](download/Runway-Manager.exe?raw=true) and open it. It does not need installation.
+2. To make it follow the airport where you are connected, copy [`Runway-Manager.dll`](download/Runway-Manager.dll?raw=true) to the **Plugins** folder of your vACC and load it in **OTHER SET** > **Plug-ins...** > **Load**.
+
+## Introduction
 
 ### What it is
 
