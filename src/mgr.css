@@ -1,0 +1,14 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font:400 1rem/1.15 "Lucida Sans Typewriter","Lucida Console","DejaVu Sans Mono",monospace;color:var(--ink);background:var(--bg);user-select:none;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:2px solid #fff}
+.top{height:2.35rem;flex:none;display:flex;align-items:center;gap:.35rem;padding:0 .5rem;background:var(--bar);font-family:"Lucida Sans Unicode","Lucida Sans","DejaVu Sans",sans-serif;font-size:.86rem;color:var(--dim);white-space:nowrap;overflow:hidden}
+.top b,.top button{font-weight:400;height:1.65rem;line-height:1.65rem;padding:0 .7rem;background:var(--btn);border:1px solid;border-color:#ffffff66 #0004 #0004 #ffffff66}
+.top .on{background:#3fd43a;color:#0a3a08}.top .blue{background:var(--blue);color:#fff;font-weight:700}.top .blk{background:#23262f;color:#fff;font-weight:700}.top .grn{background:#4fae3c;color:#10340a}.top .amb{background:#d8b24a;color:#4a3300}.top .red{background:#d23a3a;color:#fff}.top i{flex:1;font-style:normal}.top time{color:var(--ink)}
+.ttl{height:1.3rem;line-height:1.3rem;flex:none;text-align:center;background:#fbfafc;color:#333;font:.82rem/1.3rem "Lucida Sans Unicode","Lucida Sans","DejaVu Sans",sans-serif}
+.tb{display:grid;align-content:start;overflow:hidden auto;scrollbar-width:none;position:relative;background:var(--list);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rh) - 2px),var(--sep) calc(var(--rh) - 2px) var(--rh));background-position:0 1.6rem;border-right:.55rem solid var(--scr)}
+.tb>*{height:var(--rh);line-height:calc(var(--rh) - 2px);text-align:center;white-space:nowrap;overflow:hidden;border-bottom:2px solid transparent;background-clip:padding-box}
+.tb>.h{position:sticky;top:0;z-index:1;height:1.6rem;line-height:1.35rem;margin:0 1px;border:.12rem solid var(--list);border-width:.12rem .08rem;background:var(--hd);color:#e9edf8;font:.8rem/1.32rem "Lucida Sans Unicode","Lucida Sans","DejaVu Sans",sans-serif;background-clip:padding-box}
+.tb>.h u{text-decoration:none;display:inline-block;width:.62rem;height:.62rem;border-radius:50%;background:#cfd6ea;margin-left:.3rem;vertical-align:-.05rem}
+.b{background-color:var(--blue)!important;color:#fff;font-weight:700;cursor:pointer}.g{background-color:#62ea3c!important}.a{background-color:#f6bf57!important;box-shadow:inset 0 0 0 2px #e08a1e;color:#4a2c00}
+.bt{background:var(--btn);box-shadow:inset 1px 1px #ffffffb0,inset -1px -1px #0005;cursor:pointer}.sel{outline:1px dashed #0008;outline-offset:-2px}
+.off{position:fixed;inset:auto 0 0 0;background:#8a1f1f;color:#fff;text-align:center;font:.9rem/1.8rem sans-serif;display:none}.off.v{display:block}

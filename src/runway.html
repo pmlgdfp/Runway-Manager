@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" translate="no"><head><meta charset="utf-8"><title>Runway Manager</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="mgr.css">
+<style>
+:root{--bg:#9f9ca3;--bar:#a3a1ab;--btn:#b1afb8;--ink:#22232b;--dim:#4b4d58;--list:#bfbdc4;--sep:#dcdae0;--hd:#4c5f97;--blue:#15298a;--scr:#8b8d9d;--rh:1.62rem}
+main{flex:1;display:flex;min-height:0}#rm{flex:1.62;display:flex;flex-direction:column;min-width:0}#ls{flex:1;display:flex;flex-direction:column;border-left:3px solid #77757d;min-width:0}
+.hd{height:1.9rem;flex:none;position:relative;border-bottom:1px solid #6f6d76;font-size:.95rem}.hd span{position:absolute;top:.4rem}.hd button{position:absolute;top:.2rem;height:1.5rem;padding:0 .6rem;font-size:.78rem;background:var(--btn);box-shadow:inset 1px 1px #ffffffa0,inset -1px -1px #0005}
+#lc{width:7.4rem;flex:none;display:none;flex-direction:column;border-right:2px solid #77757d}#lc .tb{border-right:0;min-height:0}#c1{flex:3}#c2{flex:2}body[data-v=MNG] #ls{display:none}body[data-v=MNG] #lc{display:flex}#rm>.m0{flex:1;display:flex;min-height:0}#rm .m1{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#tl{flex:1;position:relative;overflow:hidden;min-height:0}#col{position:absolute;top:0;bottom:0;left:30.5%;width:6.4%;background:#85848f}
+#col div{position:absolute;left:0;right:0;text-align:center;font-size:.8rem;color:#4e4f5b;border-top:1px solid #72717c}#col .m{font-weight:700;color:#1e1f27;font-size:.92rem}#col .p{background:#c9c5bb;color:#77746c;border-top:2px solid #85848f}
+#tl svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s{position:absolute;height:1.55rem;display:flex;font-size:.88rem;line-height:1.55rem;white-space:pre}.s>*{padding:0 .5rem;background:#fbf8fb;border-right:1px solid #c9c4cc;text-align:center}
+.s.ar{border:2px solid #aeada0;height:1.75rem;line-height:1.5rem}.s.ar .c{background:#b4b2b0;min-width:11.6rem;text-align:left}.s.dp .c{background:#c3d4f2;min-width:12.2rem;text-align:left}.s .n{background:#4ad23c;min-width:3.1rem;color:#0c3a08}.s .r{background:#d8323f!important;color:#fff;font-weight:700}.s .k{background:#17181f!important;color:#fff;font-weight:700}.s .y{background:#d9c62f!important;color:#3a3300}.s .gr{background:#4ad23c!important;color:#0c3a08}.s .d{background:#c3d4f2!important;color:inherit}.s .w6{min-width:5rem;cursor:pointer}.s .w4{cursor:pointer}.s .b{background:var(--blue)}.s .ct{background:#3cc4cc;color:#06383c}
+.s .w5{min-width:4rem}.s .w4{min-width:3.6rem}.s .w7{min-width:5.6rem}.s.pf{opacity:.62}
+.ft{height:1.9rem;flex:none;border-top:1px solid #6f6d76;position:relative;font-size:.78rem}.ft button{position:absolute;top:.2rem;height:1.45rem;padding:0 .6rem;background:var(--btn);box-shadow:inset 1px 1px #ffffffa0,inset -1px -1px #0005}.hd .on{background:#cfcdd6}
+#d1{flex:9.6}#d2{flex:2.9}#a1{flex:7.6}#a2{flex:2.6}#o1{flex:4.6}#o2{flex:2.6}#ls .tb{min-height:0}
+body[data-v=ARR] .zd,body[data-v=ARR] .zo,body[data-v=DEP] .za,body[data-v=DEP] .zo,body[data-v=OVER] .za,body[data-v=OVER] .zd{display:none}
+</style></head><body>
+<div class="top" id="top"></div>
+<main><section id="rm"><div class="ttl" id="rt">RWY MANAGER</div><div class="m0"><div id="lc"><div class="tb" id="c1"></div><div class="tb" id="c2"></div></div><div class="m1"><div class="hd"><span style="left:14.5%">ARR</span><button id="nw" style="left:31%;width:5.4%">NOW</button><span style="left:67%">DEP</span><button id="pf" style="right:.5rem">DEP FLIGHTS</button></div><div id="tl"><div id="col"></div><svg id="ln"></svg><div id="st"></div></div><div class="ft"><button data-v="DEP" style="left:13%">DEP</button><button id="cl" style="left:31%;width:5.4%">CLOSE</button><button data-v="ARR" style="left:66%">ARR</button><button id="zi" style="right:3rem">+</button><button id="zo" style="right:.8rem">-</button></div></div></div></section>
+<section id="ls"><div class="ttl zd">Departures</div><div class="tb zd" id="d1"></div><div class="tb zd" id="d2"></div><div class="ttl za">Arrivals</div><div class="tb za" id="a1"></div><div class="tb za" id="a2"></div><div class="ttl zo">Overflights</div><div class="tb zo" id="o1"></div><div class="tb zo" id="o2"></div></section></main>
+<div class="off">No VATSIM data. Trying again...</div>
+<script>window.MNG = 1;</script><script src="apts.js"></script><script src="lib.js"></script><script src="mgr.js"></script>
+<script>{
+let span = mem.get('span', 54), shift = 0;                     // minutos a mostrar; deslocamento
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+function draw(R) {
+  document.body.dataset.v = view; const n = now(), q = (wx[apt] || {}).q || '', bad = clash(R), H = $('#tl').clientHeight, W = $('#tl').clientWidth, r = rem();
+  $('#rt').textContent = 'RWY MANAGER - ' + R.rwy; $('#pf').classList.toggle('on', !!pre);
+  // coluna do tempo: 2 em 2 minutos, para baixo = mais cedo; o que ja passou fica bege
+  const t0 = Math.floor((n + shift * MIN) / (2 * MIN)) * 2 * MIN - 8 * MIN, y = t => H - (t - t0) / MIN / span * H, rh = H / span * 2; let h = '';
+  for (let t = t0; t < t0 + span * MIN; t += 2 * MIN) { const b = new Date(t).getUTCMinutes() % 10 === 0, top = y(t) - rh; h += `<div class="${b ? 'm' : ''}${t + 2 * MIN <= n ? ' p' : ''}" style="top:${top}px;height:${rh}px;line-height:${rh}px">${b ? hm(t).replace(/(..)/, '$1&#8201;') : hm(t)}</div>`; }
+  $('#col').innerHTML = h;
+  const xL = W * .305, xR = W * .369, GAP = 1.95 * r; let sv = '', st = '';
+  const lay = (L, k) => { const a = L.filter(x => x[k] >= t0 && x[k] < t0 + (span - 1) * MIN).sort((p, q) => p[k] - q[k]).map(x => ({ x, y: y(x[k]), p: y(x[k]) })); for (let i = 1; i < a.length; i++) if (a[i - 1].p - a[i].p < GAP) a[i].p = a[i - 1].p - GAP; let lim = GAP / 2; for (let i = a.length - 1; i >= 0; i--) { if (a[i].p < lim) a[i].p = lim; lim = a[i].p + GAP; } return a; };
+  const near2 = (L, i, k) => [L[i - 1], L[i + 1]].some(b => b && Math.abs(b.x[k] - L[i].x[k]) < 1.5 * MIN), ln = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c ? '#c02638' : '#15161c'}" stroke-width="2"/>`, da = z => z ? ` data-a="${esc(z.a)}" data-w="${esc(z.w)}"` : '', id = x => `${esc(x.cs.padEnd(7))} / ${esc((x.type || '').padEnd(4))} / ${esc(x.wtc || 'M')}`;
+  const A = lay(seen_(R.arr), 'eta'), D = lay([...seen_(R.dep), ...R.gone.map(x => ({ ...x, ttot: x.atd, dep: 1 }))], 'ttot');
+  A.forEach((a, i) => { const x = a.x, e = xL - 1.9 * r, u = uq(x, 'std', x.std); sv += ln(e, a.p, xL, a.y, near2(A, i, 'eta')); st += `<div class="s ar${x.on ? '' : ' pf'}" style="right:${W - e}px;top:${a.p - .87 * r}px"><span class="w5">${esc(x.adep)}</span><span class="c">${id(x)}</span><span class="w4${bad(x.std) ? ' a' : u ? ' b' : ''}"${da(u)}>${esc(x.std) || 'std'}</span></div>`; });
+  // DEP: minutos para o E/CTOT (preto cedo, vermelho com CTOT, verde na janela, amarelo atrasado); TOBT / STUP; E/CTOT; stand; SID; QNH (clicar = dado: verde; amarelo se mudou)
+  D.forEach((a, i) => { const x = a.x, ec = x.ctot || x.etot, mi = Math.round((n - ec) / MIN), w = xR + 1.9 * r, sd = sidOf(x.cs, x.f), su = uq(x, 'sid', sd), tb = x.tobt || x.eobt, dt = (tb - n) / MIN, qg = x.u.q; sv += ln(xR, a.y, w, a.p, near2(D, i, 'ttot'));
+    const nc = x.dep ? ' d' : mi > 10 ? ' y' : mi >= -15 ? '' : x.ctot ? ' r' : ' k', tc = x.dep || x.stup ? 'b' : dt > 30 ? '' : dt > 5 ? 'r' : dt >= -5 ? 'gr' : 'y';
+    st += `<div class="s dp${x.on ? '' : ' pf'}" style="left:${w}px;top:${a.p - .77 * r}px"><span class="n${nc}">${x.dep ? 'DEP' : (mi > 0 ? '+' : '') + mi}</span><span class="c">${id(x)}</span><span class="w6 ${tc}" data-d="stup|${esc(x.cs)}" title="Click: start-up now">${x.stup ? hm(x.stup) : tb ? hm(tb) : '----'}</span><span class="w5${x.ctot ? ' b' : ''}">${x.ctot ? 'C' : 'E'}${hm(ec)}</span><span class="w4${bad(x.std) ? ' a' : ''}">${esc(x.std) || 'std'}</span><span class="w7${su ? ' b' : ''}"${da(su)}>${esc(sd) || '&nbsp;'}</span><span class="w4${!qg ? '' : qg === q ? ' gr' : ' y'}" data-d="q|${esc(x.cs)}" title="Click: QNH given">${q}</span></div>`; });
+  tbl($('#c1'), [['C/S', 1, 1]], seen_(R.arr).map(x => ({ s: x.cs, c: [x.cs] }))); tbl($('#c2'), [['C/S', 1, 1]], R.landed.map(x => ({ s: x.cs, c: [x.cs] })));
+  $('#ln').innerHTML = sv; $('#st').innerHTML = st;
+  const S = x => x.ssr ? cell(x.ssr, uq(x, 'ssr', x.ssr)) : '', ST = x => bad(x.std) ? { t: x.std, c: 'a', h: 'Stand used by more than one flight' } : x.std, gr = x => x.vfr && x.air;
+  tbl($('#d1'), [['C/S', 14, 1], ['STD', 9], ['RWY', 8.6], ['ADES', 9], ['SID', 14.4], ['SSR', 9], ['MSG', 9], ['E/CTOT', 11, 1], ['REA', 9.4], ['EOBT', 9]], seen_(R.dep).map(x => ({ s: x.cs, c: [x.cs, ST(x), x.rwy, x.ades, sidOf(x.cs, x.f), S(x), x.ctot ? 'SAM' : '', toT(x), x.ctot ? { t: 'REA', c: x.u.rea ? 'b' : 'bt', d: 'rea|' + x.cs } : '', x.eobt ? hm(x.eobt) : ''] })));
+  tbl($('#d2'), [['C/S', 14, 1], ['STD', 9], ['RWY', 8.6], ['ADES', 9], ['SID', 14.4], ['SSR', 9], ['MSG', 9], ['E/CTOT', 11], ['EOBT', 9.4], ['ATD', 9, 1]], R.gone.map(x => ({ s: x.cs, c: [x.cs, x.std, x.rwy, x.ades, sidOf(x.cs, x.f), x.ssr, '', toT(x), x.eobt ? hm(x.eobt) : '', { t: (x.est ? '*' : '') + hm(x.atd), h: x.est ? 'Estimated' : '' }] })));
+  tbl($('#a1'), [['C/S', 15, 1], ['ETA', 12, 1], ['RWY', 12], ['STD', 12], ['SSR', 12], ['ADEP', 12]], seen_(R.arr).map(x => { const e = (x.air ? '*' : '') + hm(x.eta), u = x.air && uq(x, 'eta', x.eta, 3 * MIN); return { s: x.cs, g: gr(x), c: [x.cs, cell(e, u), x.rwy, ST(x), S(x), x.adep] }; }));
+  tbl($('#a2'), [['C/S', 15, 1], ['ATA', 12, 1], ['RWY', 12], ['STD', 12], ['SSR', 12], ['ADEP', 12]], R.landed.map(x => ({ s: x.cs, c: [x.cs, x.ata ? hm(x.ata) : '', x.rwy, x.std, x.ssr, x.adep] })));
+  const ov = k => [['C/S', 14, 1], [k, 13, 1], ['RWY', 13], ['SSR', 13], ['ADEP', 13], ['ADES', 13]], or = x => ({ s: x.cs, g: gr(x), c: [x.cs, hm(x.eto), '', x.ssr || x.p.transponder, x.adep, x.ades] });
+  tbl($('#o1'), ov('ETO'), R.over.filter(x => !x.away).map(or)); tbl($('#o2'), ov('ATO'), R.over.filter(x => x.away).map(or));
+}
+document.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (!d) return; const [k, cs] = d.dataset.d.split('|'), x = flights(apt).dep.find(x => x.cs === cs); if (x) mark(x, k, k === 'q' ? (x.u.q === (wx[apt] || {}).q ? 0 : (wx[apt] || {}).q) : x.u[k] ? 0 : now()); });
+$('#cl').onclick = () => { view = 'DFLT'; mem.set('view', view); fire(); };
+$('#nw').onclick = () => { shift = 0; fire(); }; $('#pf').onclick = setPre;
+const zoom = d => { span = Math.max(30, Math.min(180, span + d)); mem.set('span', span); fire(); }; $('#zi').onclick = () => zoom(-10); $('#zo').onclick = () => zoom(10);
+$('#tl').addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey) return zoom(e.deltaY > 0 ? 6 : -6); shift = Math.max(-30, Math.min(300, shift - Math.sign(e.deltaY) * 4)); fire(); }, { passive: false });
+boot(draw, 1900);
+}</script><script>WIN(1600, 900);</script></body></html>
