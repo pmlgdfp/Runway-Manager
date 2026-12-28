@@ -17,6 +17,10 @@ The full texts are at the end of this file.
 - **Coastline of the APP window:** (c) OpenStreetMap contributors, Open Database License 1.0 (https://www.openstreetmap.org/copyright), through geo-maps (MIT licence).
 - **Airports, runways and elevations:** OurAirports (public domain).
 
+## Photograph
+
+The photograph of the icon and of the cover belongs to its author. It is not covered by the licence of this project.
+
 EuroScope, TopSky and Ground Radar are programs of other people and are not included.
 
 ## Text of the licence: Courier and Lucida bitmaps
