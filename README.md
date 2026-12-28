@@ -2,15 +2,17 @@
 
 The timeline of the runway.
 
-**English** · [Português](README.pt.md) · [Download](download) · [Manual in PDF](manual/Runway-Manager-Manual-EN.pdf)
+**English** · [Português](README.pt.md) · [Download](https://github.com/pmlgdfp/Runway-Manager/releases/latest) · [Manual in PDF](manual/Runway-Manager-Manual-EN.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/Runway-Manager/total?label=downloads)
 
 ![Runway Manager](images/cover.png)
 
 ## Install and use, in short
 
-1. Download [`Runway-Manager-Quick.exe`](download/Runway-Manager-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+1. Download [`Runway-Manager-Quick.exe`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager-Quick.exe), close EuroScope and double-click it. It installs everything by itself.
 2. The program opens and stays on the desktop. It follows by itself the airport where you are connected in EuroScope.
-3. Without installing: download only [`Runway-Manager.exe`](download/Runway-Manager.exe?raw=true) and open it.
+3. Without installing: download only [`Runway-Manager.exe`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager.exe) and open it.
 
 There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
 
@@ -34,16 +36,16 @@ The **Runway Manager** puts arrivals and departures on a timeline, with the list
 
 ### What there is to download
 
-Everything is on the project page, in the folder [`download`](download). Choose **one** of these files:
+Everything is on the project page, in [Releases](https://github.com/pmlgdfp/Runway-Manager/releases/latest). Choose **one** of these files:
 
 | File | What it is for |
 |---|---|
-| [`Runway-Manager-Quick.exe`](download/Runway-Manager-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
-| [`Runway-Manager-Setup.exe`](download/Runway-Manager-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
-| [`Runway-Manager.zip`](download/Runway-Manager.zip?raw=true) | Everything in a folder, with this manual and the licences. |
-| [`Runway-Manager.exe`](download/Runway-Manager.exe?raw=true) | The program. It opens in an Edge or Chrome window. |
-| [`Runway-Manager.html`](download/Runway-Manager.html?raw=true) | The same page, to open in the browser. |
-| [`Runway-Manager.dll`](download/Runway-Manager.dll?raw=true) | Small plug-in that tells at which airport you are. |
+| [`Runway-Manager-Quick.exe`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager-Quick.exe) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`Runway-Manager-Setup.exe`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager-Setup.exe) | Normal. Installer where you choose the folder. |
+| [`Runway-Manager.zip`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager.zip) | Everything in a folder, with this manual and the licences. |
+| [`Runway-Manager.exe`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager.exe) | The program. It opens in an Edge or Chrome window. |
+| [`Runway-Manager.html`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager.html) | The same page, to open in the browser. |
+| [`Runway-Manager.dll`](https://github.com/pmlgdfp/Runway-Manager/releases/latest/download/Runway-Manager.dll) | Small plug-in that tells at which airport you are. |
 
 ### The quick way
 
